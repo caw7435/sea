@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --primary-gold: #c69c6d; --deep-red: #8B0000; }
+    body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f9f9f9; }
+    .hero-section { background-color: #222; color: #fff; padding: 60px 20px; text-align: center; }
+    .story-section { padding: 40px 20px; line-height: 1.8; color: #444; max-width: 800px; margin: 0 auto; }
+    .story-highlight { color: var(--deep-red); font-weight: bold; }
+    .product-card { border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .price-tag { color: var(--deep-red); font-size: 1.2rem; font-weight: bold; }
+    .btn-order { background-color: var(--deep-red); color: white; width: 100%; padding: 15px; font-size: 1.2rem; }
+    .sticky-bottom { position: fixed; bottom: 0; left: 0; right: 0; padding: 15px; background: white; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+    .img-fluid { border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="hero-section">
+    <img src="您的Logo圖片網址.jpg" style="max-width: 150px; border-radius:50%; margin-bottom:20px;">
+    <h1>承龍海產行</h1>
+    <p>把事情做好，把良心放進製程裡。</p>
+    <a href="#order-section" class="btn btn-outline-light mt-3">立即訂購</a>
+  </div>
+
+  <div class="story-section">
+    <h3 class="text-center mb-4">傳承的故事</h3>
+    <p>有些東西，是長大之後才看懂的。</p>
+    <p>小時候，李欣記只覺得做草蝦批發的爸爸很忙...（此處省略，請填入完整故事）...對李欣記來說，烏魚子早已不只是一門生意，他守住的，也不只是家族的招牌，而是爸爸一輩子留下來待人處事的原則與標準。</p>
+    <p class="text-end text-muted mt-3">—— 戴君恬／蕭遠斌《一步一腳印 發現新台灣》</p>
+    
+    <div class="row mt-4">
+       <div class="col-6"><img src="1000054159.jpg" class="img-fluid mb-2"></div>
+       <div class="col-6"><img src="1000054154.jpg" class="img-fluid mb-2"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div id="order-section" class="container py-5">
+    <h2 class="text-center mb-4" style="color: var(--deep-red);">今日訂購</h2>
+    
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card product-card p-3">
+          <img src="1000054153.jpg" class="card-img-top" alt="烏魚子">
+          <div class="card-body">
+            <h5 class="card-title">頂級烏魚子 (片裝)</h5>
+            <p class="text-muted">依重量計價，每片多一兩，每斤多$200</p>
+            
+            <label>選擇規格 (2兩 - 12兩)</label>
+            <select id="mullet-size" class="form-select mb-3" onchange="updateMulletPrice()">
+              </select>
+            
+            <p>參考價格: <span id="mullet-price-display" class="price-tag">$0</span> / 斤</p>
+            <p class="small text-danger">*實際金額依秤重為主，此為預估單價。</p>
+            
+            <div class="input-group">
+              <span class="input-group-text">數量</span>
+              <input type="number" id="qty-mullet" class="form-control" value="0" min="0">
+              <span class="input-group-text">片</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card product-card p-3">
+          <img src="1000054156.jpg" class="card-img-top" alt="一口吃烏魚子">
+          <div class="card-body">
+            <h5 class="card-title">一口吃烏魚子 (4兩/包)</h5>
+            <p class="price-tag">$500 / 包</p>
+            <div class="input-group mb-3">
+              <span class="input-group-text">數量</span>
+              <input type="number" id="qty-bite" class="form-control" value="0" min="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="card product-card p-3">
+          <img src="1000054155.jpg" class="card-img-top" alt="烏魚子醬">
+          <div class="card-body">
+            <h5 class="card-title">烏魚子醬</h5>
+            <p class="price-tag">$450 / 罐</p>
+            <div class="input-group">
+              <span class="input-group-text">數量</span>
+              <input type="number" id="qty-sauce" class="form-control" value="0" min="0">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4 p-4">
+      <h4>📦 配送資訊 (冷凍宅配)</h4>
+      
+      <h5 class="mt-3">寄件人資訊</h5>
+      <div class="row g-3">
+        <div class="col-md-4"><input type="text" id="senderName" class="form-control" placeholder="寄件人姓名"></div>
+        <div class="col-md-4"><input type="tel" id="senderPhone" class="form-control" placeholder="寄件人電話"></div>
+        <div class="col-md-4"><input type="text" id="senderAddress" class="form-control" placeholder="寄件人地址"></div>
+      </div>
+
+      <h5 class="mt-4">收件人資訊</h5>
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" id="sameAsSender" onchange="copyInfo()">
+        <label class="form-check-label" for="sameAsSender">同寄件人</label>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><input type="text" id="receiverName" class="form-control" placeholder="收件人姓名"></div>
+        <div class="col-md-4"><input type="tel" id="receiverPhone" class="form-control" placeholder="收件人電話"></div>
+        <div class="col-md-4"><input type="text" id="receiverAddress" class="form-control" placeholder="收件人地址"></div>
+      </div>
+      
+      <div class="alert alert-warning mt-3">
+        冷凍宅配費用：<span id="shipping-fee">待確認</span>
+      </div>
+
+      <button class="btn btn-order mt-3" onclick="submitOrder()">送出訂單</button>
+    </div>
+  </div>
+
+  <script>
+    // 從後端傳來的價格數據
+    var priceData = <?!= JSON.stringify(prices) ?>;
+    
+    // 初始化
+    window.onload = function() {
+      initMulletOptions();
+    };
+
+    function initMulletOptions() {
+      var select = document.getElementById('mullet-size');
+      // 篩選出烏魚子類別
+      var mulletPrices = priceData.filter(function(row){ return row[0] === '烏魚子'; });
+      
+      mulletPrices.forEach(function(row) {
+        var weight = row[1];
+        var price = row[2];
+        var option = document.createElement("option");
+        option.text = weight + " 兩 (約 $" + price + "/斤)";
+        option.value = price; // 將斤單價存入 value
+        option.setAttribute('data-weight', weight);
+        select.add(option);
+      });
+      updateMulletPrice();
+    }
+
+    function updateMulletPrice() {
+      var select = document.getElementById('mullet-size');
+      var pricePerCatty = select.value;
+      document.getElementById('mullet-price-display').innerText = '$' + pricePerCatty;
+    }
+
+    function copyInfo() {
+      if(document.getElementById('sameAsSender').checked) {
+        document.getElementById('receiverName').value = document.getElementById('senderName').value;
+        document.getElementById('receiverPhone').value = document.getElementById('senderPhone').value;
+        document.getElementById('receiverAddress').value = document.getElementById('senderAddress').value;
+      }
+    }
+
+    function submitOrder() {
+      var btn = document.querySelector('.btn-order');
+      btn.disabled = true;
+      btn.innerText = "處理中...";
+
+      // 收集訂單內容
+      var items = [];
+      var total = 0;
+      
+      // 烏魚子計算
+      var mulletQty = document.getElementById('qty-mullet').value;
+      if(mulletQty > 0) {
+        var select = document.getElementById('mullet-size');
+        var weight = select.options[select.selectedIndex].getAttribute('data-weight');
+        var price = select.value;
+        items.push("烏魚子(" + weight + "兩): " + mulletQty + "片 (單價:" + price + "/斤)");
+        // 粗估金額 (實際需秤重，這裡僅作紀錄)
+        // 台灣一斤16兩。公式：(兩數/16) * 斤單價 * 數量
+        total += (weight / 16) * price * mulletQty;
+      }
+
+      // 一口吃
+      var biteQty = document.getElementById('qty-bite').value;
+      if(biteQty > 0) {
+        items.push("一口吃烏魚子: " + biteQty + "包");
+        total += biteQty * 500;
+      }
+
+      // 烏魚子醬
+      var sauceQty = document.getElementById('qty-sauce').value;
+      if(sauceQty > 0) {
+        items.push("烏魚子醬: " + sauceQty + "罐");
+        total += sauceQty * 450;
+      }
+
+      if(items.length === 0) {
+        alert("請至少選擇一樣商品");
+        btn.disabled = false;
+        btn.innerText = "送出訂單";
+        return;
+      }
+
+      var form = {
+        senderName: document.getElementById('senderName').value,
+        senderPhone: document.getElementById('senderPhone').value,
+        senderAddress: document.getElementById('senderAddress').value,
+        receiverName: document.getElementById('receiverName').value,
+        receiverPhone: document.getElementById('receiverPhone').value,
+        receiverAddress: document.getElementById('receiverAddress').value,
+        items: items.join(", "),
+        totalPrice: Math.round(total) + " (僅供參考，不含運)",
+      };
+
+      if(!form.senderName || !form.senderPhone || !form.receiverName) {
+        alert("請填寫完整的聯絡資訊");
+        btn.disabled = false;
+        btn.innerText = "送出訂單";
+        return;
+      }
+
+      google.script.run.withSuccessHandler(function(response) {
+        alert(response.message);
+        if(response.status === 'success') location.reload();
+      }).submitOrder(form);
+    }
+  </script>
+</body>
+</html>
